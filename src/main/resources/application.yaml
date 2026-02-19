@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: demo
+  cloud:
+    bootstrap:
+      enabled: true
+    kubernetes:
+      reload:
+        enabled: true
+        mode: event
+        strategy: refresh
+      secrets:
+        paths: /etc/secrets
