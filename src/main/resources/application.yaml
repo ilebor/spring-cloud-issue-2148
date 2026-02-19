@@ -1,13 +1,21 @@
 spring:
   application:
     name: demo
-  cloud:
-    bootstrap:
-      enabled: true
-    kubernetes:
-      reload:
-        enabled: true
-        mode: event
-        strategy: refresh
-      secrets:
-        paths: /etc/secrets
+logging:
+  level:
+    root: INFO
+    org.springframework: DEBUG
+management:
+  server:
+    port: ${APP_MANAGEMENT_SERVER_PORT:${server.port}}
+    address: 0.0.0.0
+  endpoints:
+    web:
+      exposure:
+        include:
+          [ 'info', 'env' ]
+  endpoint:
+    env:
+      show-values: always
+    info:
+      access: unrestricted

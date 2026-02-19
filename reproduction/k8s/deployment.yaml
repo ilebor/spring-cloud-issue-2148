@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app-deployment
+  labels:
+    app: my-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-app
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: my-app
+    spec:
+      containers:
+        - name: my-app-container
+          image: spring-cloud-issue-2148:0.0.1-SNAPSHOT
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: APP_MANAGEMENT_SERVER_PORT
+              value: '5000'
+            - name: APP_SERVER_PORT
+              value: '8080'
+            #- name: SERVER_SERVLET_CONTEXT_PATH
+            #  value: /user-info
+            - name: JAVA_TOOL_OPTIONS
+              value: >-
+                -Dspring.cloud.kubernetes.config.name=my-app-cm
+            - name: SPRING_CLOUD_STREAM_DEFAULT_GROUP
+              value: nfo-user-info-group
+            - name: SPRING_PROFILES_ACTIVE
+              value: kubernetes
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+            - name: management
+              containerPort: 5000
+              protocol: TCP
+            - name: debug
+              containerPort: 5005
+              protocol: TCP
+          volumeMounts:
+            - name: secrets-volume
+              mountPath: "/etc/secrets"
+              readOnly: true
+      volumes:
+        - name: secrets-volume
+          secret:
+            secretName: my-app-secrets

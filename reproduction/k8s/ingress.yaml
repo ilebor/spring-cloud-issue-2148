@@ -1,0 +1,26 @@
+# ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: my-app-ingress
+  annotations:
+    ingressClassName: traefik
+spec:
+  rules:
+  - host: "nfo-user-info.localhost" # L'URL che userai per accedere all'app
+    http:
+      paths:
+        - path: /actuator
+          pathType: Prefix
+          backend:
+            service:
+              name: my-app-service
+              port:
+                name: management
+        - path: /
+          pathType: Prefix
+          backend:
+            service:
+              name: my-app-service
+              port:
+                name: http

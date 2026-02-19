@@ -1,0 +1,12 @@
+spring:
+#  config:
+#    import: "optional:kubernetes:my-app-cm"
+  cloud:
+    kubernetes:
+      reload:
+        enabled: true
+        mode: event
+        strategy: refresh
+        monitoring-secrets: false
+      secrets:
+        paths: /etc/secrets
