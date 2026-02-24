@@ -1,10 +1,6 @@
 spring:
   application:
     name: demo
-logging:
-  level:
-    root: INFO
-    org.springframework: DEBUG
 management:
   server:
     port: ${APP_MANAGEMENT_SERVER_PORT:${server.port}}
@@ -19,3 +15,10 @@ management:
       show-values: always
     info:
       access: unrestricted
+logging:
+  level:
+    org:
+      springframework:
+        cloud:
+          kubernetes:
+            commons: DEBUG

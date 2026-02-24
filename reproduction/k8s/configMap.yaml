@@ -4,9 +4,8 @@ data:
     logging:
       level:
         org:
-          hibernate: ERROR
           springframework:
-            boot: INFO
+            '': DEBUG
             cloud: 
               '': INFO
               kubernetes:

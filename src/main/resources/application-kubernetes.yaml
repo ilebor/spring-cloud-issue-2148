@@ -1,8 +1,10 @@
 spring:
-#  config:
-#    import: "optional:kubernetes:my-app-cm"
+  config:
+    import: "optional:kubernetes:my-app-cm"
   cloud:
     kubernetes:
+      config:
+        enabled: true
       reload:
         enabled: true
         mode: event

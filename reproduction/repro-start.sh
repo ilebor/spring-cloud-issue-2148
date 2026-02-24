@@ -10,6 +10,11 @@
 #   ./repro-start.sh
 # =============================================================================
 
+# For Windows Users in Git Bash, explicitly set DOCKER_HOST
+if [[ "$(uname -s)" == *"_NT-"* ]]; then
+  export DOCKER_HOST="npipe:////./pipe/docker_engine"
+fi
+
 set -Eeuo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

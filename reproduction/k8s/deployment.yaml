@@ -30,11 +30,9 @@ spec:
               value: '8080'
             #- name: SERVER_SERVLET_CONTEXT_PATH
             #  value: /user-info
-            - name: JAVA_TOOL_OPTIONS
-              value: >-
-                -Dspring.cloud.kubernetes.config.name=my-app-cm
-            - name: SPRING_CLOUD_STREAM_DEFAULT_GROUP
-              value: nfo-user-info-group
+            #- name: JAVA_TOOL_OPTIONS
+            #  value: >-
+            #    -Dspring.cloud.kubernetes.config.name=my-app-cm
             - name: SPRING_PROFILES_ACTIVE
               value: kubernetes
           ports:

@@ -35,8 +35,8 @@
 		-->
 		<jib-maven-plugin.image>eclipse-temurin:17-jre-alpine</jib-maven-plugin.image>
 		<jib-maven-plugin.app.image>${project.name}:${project.version}</jib-maven-plugin.app.image>
-		<spring.cloud.bootstrap.enabled>false</spring.cloud.bootstrap.enabled>
 		<jib-maven-plugin.skip>false</jib-maven-plugin.skip>
+		<spring.cloud.bootstrap.enabled>false</spring.cloud.bootstrap.enabled>
 	</properties>
 	<dependencies>
 		<dependency>
