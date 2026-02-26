@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.5.4</version>
+		<version>3.5.10</version>
 		<relativePath/>
 	</parent>
 	<groupId>com.example</groupId>
@@ -29,6 +29,10 @@
 		<java.version>17</java.version>
 		<spring-cloud.version>2025.0.1</spring-cloud.version>
 		<jib-maven-plugin.architecture>amd64</jib-maven-plugin.architecture>
+<!--		<spring-cloud.version>2025.0.0</spring-cloud.version>-->
+		<spring-cloud-commons.version>4.3.0</spring-cloud-commons.version>
+		<spring-cloud-starter-kubernetes-fabric8-all.version>3.3.0</spring-cloud-starter-kubernetes-fabric8-all.version>
+		<spring-cloud-kubernetes-fabric8-config.version>3.3.0</spring-cloud-kubernetes-fabric8-config.version>
 		<!--
 		<jib-maven-plugin.image>public.ecr.aws/docker/library/eclipse-temurin:${java.version}-jre-focal</jib-maven-plugin.image>
 		<jib-maven-plugin.image>gcr.io/distroless/java17-debian12</jib-maven-plugin.image>
@@ -47,7 +51,10 @@
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-kubernetes-fabric8-config</artifactId>
 		</dependency>
-
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
@@ -63,7 +70,26 @@
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
+			<dependency>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-starter-kubernetes-fabric8-all</artifactId>
+				<version>${spring-cloud-starter-kubernetes-fabric8-all.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-kubernetes-fabric8-config</artifactId>
+				<version>${spring-cloud-kubernetes-fabric8-config.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-dependencies</artifactId>
+				<version>${spring-cloud.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
 		</dependencies>
+
+
 	</dependencyManagement>
 
 	<build>

@@ -5,7 +5,7 @@ data:
       level:
         org:
           springframework:
-            '': DEBUG
+            '': INFO
             cloud: 
               '': INFO
               kubernetes:
@@ -15,7 +15,6 @@ data:
                       '': DEBUG
                       condition: DEBUG
             web: ERROR
-    whoami: user-info!
     test:
       property: config map loaded
 kind: ConfigMap
