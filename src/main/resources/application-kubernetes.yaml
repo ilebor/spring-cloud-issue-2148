@@ -1,14 +1,17 @@
 spring:
   config:
-    import: "optional:kubernetes:"
+    import: "kubernetes:"
   cloud:
     kubernetes:
       config:
         enabled: true
+        name: my-app-cm
       reload:
         enabled: true
         mode: event
         strategy: refresh
         monitoring-secrets: false
+        period: 15000ms
       secrets:
         paths: /etc/secrets
+        enabled: true
