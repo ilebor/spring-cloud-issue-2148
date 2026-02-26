@@ -33,3 +33,10 @@ Run the cleanup script:
 ```bash
 ./reproduction/repro-stop.sh
 ```
+
+### 🙏 Acknowledgements
+
+This project is based on the work of @180254: <br/>
+https://github.com/180254/spring-cloud-issue-2142
+
+The original code has been used as a foundation and has been modified and extended for this project.
