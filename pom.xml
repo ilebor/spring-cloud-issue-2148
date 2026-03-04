@@ -2,46 +2,23 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
-	<parent>
-		<groupId>org.springframework.boot</groupId>
-		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.5.10</version>
-		<relativePath/>
-	</parent>
+
+    <parent>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-parent</artifactId>
+        <version>2025.0.1</version>
+        <relativePath/>
+    </parent>
+
 	<groupId>com.example</groupId>
 	<artifactId>spring-cloud-issue-2148</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>latest</version>
 	<name>spring-cloud-issue-2148</name>
-	<url/>
-	<licenses>
-		<license/>
-	</licenses>
-	<developers>
-		<developer/>
-	</developers>
-	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
-	</scm>
+
 	<properties>
-		<java.version>17</java.version>
-		<spring-cloud.version>2025.0.1</spring-cloud.version>
-		<jib-maven-plugin.architecture>amd64</jib-maven-plugin.architecture>
-<!--		<spring-cloud.version>2025.0.0</spring-cloud.version>-->
-		<spring-cloud-commons.version>4.3.0</spring-cloud-commons.version>
-		<spring-cloud-starter-kubernetes-fabric8-all.version>3.3.0</spring-cloud-starter-kubernetes-fabric8-all.version>
-		<spring-cloud-kubernetes-fabric8-config.version>3.3.0</spring-cloud-kubernetes-fabric8-config.version>
-		<!--
-		<jib-maven-plugin.image>public.ecr.aws/docker/library/eclipse-temurin:${java.version}-jre-focal</jib-maven-plugin.image>
-		<jib-maven-plugin.image>gcr.io/distroless/java17-debian12</jib-maven-plugin.image>
-		-->
-		<jib-maven-plugin.image>eclipse-temurin:17-jre-alpine</jib-maven-plugin.image>
-		<jib-maven-plugin.app.image>${project.name}:${project.version}</jib-maven-plugin.app.image>
-		<jib-maven-plugin.skip>false</jib-maven-plugin.skip>
-		<spring.cloud.bootstrap.enabled>false</spring.cloud.bootstrap.enabled>
+		<java.version>25</java.version>
 	</properties>
+
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -61,81 +38,21 @@
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
-	<dependencyManagement>
-		<dependencies>
-			<dependency>
-				<groupId>org.springframework.cloud</groupId>
-				<artifactId>spring-cloud-dependencies</artifactId>
-				<version>${spring-cloud.version}</version>
-				<type>pom</type>
-				<scope>import</scope>
-			</dependency>
-			<dependency>
-				<groupId>org.springframework.cloud</groupId>
-				<artifactId>spring-cloud-starter-kubernetes-fabric8-all</artifactId>
-				<version>${spring-cloud-starter-kubernetes-fabric8-all.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>org.springframework.cloud</groupId>
-				<artifactId>spring-cloud-kubernetes-fabric8-config</artifactId>
-				<version>${spring-cloud-kubernetes-fabric8-config.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>org.springframework.cloud</groupId>
-				<artifactId>spring-cloud-dependencies</artifactId>
-				<version>${spring-cloud.version}</version>
-				<type>pom</type>
-				<scope>import</scope>
-			</dependency>
-		</dependencies>
-
-
-	</dependencyManagement>
 
 	<build>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
-			</plugin>
-			<plugin>
-				<groupId>com.google.cloud.tools</groupId>
-				<artifactId>jib-maven-plugin</artifactId>
-				<version>3.4.6</version>
-				<configuration>
-					<skip>${jib-maven-plugin.skip}</skip>
-					<from>
-						<image>${jib-maven-plugin.image}</image>
-						<platforms>
-							<platform>
-								<architecture>${jib-maven-plugin.architecture}</architecture>
-								<os>linux</os>
-							</platform>
-						</platforms>
-					</from>
-					<containerizingMode>packaged</containerizingMode>
-					<to>
-						<image>${jib-maven-plugin.app.image}</image>
-					</to>
-					<container>
-						<jvmFlags>
-							<jvmFlag>-noverify</jvmFlag>
-							<jvmFlag>-XX:+AlwaysPreTouch</jvmFlag>
-							<jvmFlag>-Djava.security.egd=file:/dev/./urandom</jvmFlag>
-						</jvmFlags>
-						<ports>
-							<port>8080</port> <!-- http -->
-							<port>5000</port> <!-- management -->
-							<port>5005</port> <!-- debug -->
-						</ports>
-						<environment>
-							<TZ>Europe/Rome</TZ>
-							<LC_ALL>en_US.UTF-8</LC_ALL>
-						</environment>
-						<creationTime>USE_CURRENT_TIMESTAMP</creationTime>
-						<user>1000</user>
-					</container>
-				</configuration>
+                <executions>
+                    <execution>
+                        <id>build-image</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>build-image-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
 			</plugin>
 		</plugins>
 	</build>
